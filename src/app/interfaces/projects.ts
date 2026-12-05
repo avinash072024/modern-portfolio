@@ -1,9 +1,13 @@
 export interface Category {
-  _id: string;
-  name: string;
+  _id: string
+  name: string
+  isActive: boolean
+  createdAt: string
+  updatedAt: string
+  __v: number
 }
 
-export interface ProjectDescription {
+export interface ProjectDescriptionAndTools {
     [key: string]: string;
 }
 
@@ -12,11 +16,12 @@ export interface Project {
     title: string;
     category: Category;
     completedYear: string;
-    desc: ProjectDescription[];
+    desc: ProjectDescriptionAndTools[];
     image: string;
-    tools: string[];
+    tools: ProjectDescriptionAndTools[];
     link: string,
     showLink: boolean;
+    showOnResume: boolean
     clientName?: string;
     teamSize?: number;
 }

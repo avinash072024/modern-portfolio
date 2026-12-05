@@ -110,7 +110,7 @@
       <button type="button" class="modal-close-btn btn btn-primary text-white" data-bs-dismiss="modal"
         aria-label="Close">
         <i class="bi bi-x-lg"></i>
-        </button>
+      </button>
 
       <!-- Compact sticky bar: fades in once the hero scrolls away, hides again when scrolling back up -->
       <div class="modal-sticky-bar" aria-hidden="true">
@@ -161,9 +161,10 @@
               <div class="min-w-0">
                 <div class="info-label">Client</div>
                 @if (selectedProject?.clientName?.length && selectedProject.clientName.length > 21) {
-                  <div appTooltip="{{ selectedProject?.clientName }}" [tooltipPlacement]="'top'" class="info-value w-100 text-truncate">{{ selectedProject?.clientName }}</div>
+                <div appTooltip="{{ selectedProject?.clientName }}" [tooltipPlacement]="'top'"
+                  class="info-value w-100 text-truncate">{{ selectedProject?.clientName }}</div>
                 } @else {
-                  <div class="info-value w-100 text-truncate">{{ selectedProject?.clientName }}</div>
+                <div class="info-value w-100 text-truncate">{{ selectedProject?.clientName }}</div>
                 }
               </div>
             </div>
@@ -216,13 +217,13 @@
       </div>
 
       <div class="modal-footer px-3 px-md-4 py-3 d-flex justify-content-between align-items-center gap-2">
-        @if (selectedProject?.link) {
+        @if (selectedProject?.showLink && selectedProject?.link) {
         <a [href]="selectedProject?.link" target="_blank" rel="noopener"
           class="btn btn-primary rounded-pill px-4 py-2 d-flex align-items-center justify-content-center gap-2 m-0">
           Visit Live Site <i class="bi bi-box-arrow-up-right"></i>
         </a>
         } @else {
-          <div></div>
+        <div></div>
         }
         <button type="button" class="btn btn-light rounded-pill px-4 py-2 border ms-sm-auto m-0"
           data-bs-dismiss="modal">Close</button>
